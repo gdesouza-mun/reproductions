@@ -2,6 +2,22 @@ import numpy as np
 import random
 
 
+def get_clock_angles(clock_list, n_states):
+    wavelength = 2*np.pi/n_states
+
+    angles = wavelength*clock_list
+
+    return angles
+
+def get_order_param(angles):
+
+    r=0
+    for angle in angles:
+        r+=np.exp(1j*angle)
+
+    return np.abs(r/len(angles))
+
+
 class Molecular_Clocks:
     def __init__(self, number_of_clocks,  number_of_states, k, gamma=1,
                  omega=1, ex_energy=1, random_start=True):
@@ -24,8 +40,8 @@ class Molecular_Clocks:
 
         #Exchange rate
         self.omega=omega
-        #Exchange rate per number of states
-        self.omegaps = omega/self.number_of_states
+        #Exchange rate per number of clocks
+        self.omegapc = omega/self.number_of_clocks
 
         if random_start:
             self.randomize_clocks()
@@ -118,14 +134,14 @@ class Molecular_Clocks:
             K_matrix[i][i] = self.k*(self.gamma+1)
 
             for j in range(i+1, self.number_of_clocks):
-                #The rate forward is omegaps * exp(-0.5*Eij)
+                #The rate forward is omegapc * exp(-0.5*Eij)
                 k_forward = np.exp(-0.5*self.energy_diff(i,j))
 
                 #Positive exponential for the backwards rate
                 k_backward = 1/k_forward
 
-                k_forward*=self.omegaps
-                k_backward*=self.omegaps
+                k_forward*=self.omegapc
+                k_backward*=self.omegapc
 
                 K_matrix[i][j] = k_forward
                 K_matrix[j][i] = k_backward
@@ -231,21 +247,33 @@ class Molecular_Clocks:
 
         return swaps
 
+    def clock_angles(self):
+
+        return get_clock_angles(self.clocks, self.number_of_states)
+
+    def order_parameter(self):
+
+        angles = self.clock_angles()
+
+        return get_order_param(angles)
 
 
 
-MC = Molecular_Clocks(4, 20, 0.5, gamma=2, omega=2, ex_energy=3)
+MC = Molecular_Clocks(1000, 2000, 0.5, gamma=2, omega=2, ex_energy=3)
 
-print(MC.clocks)
+#print(MC.clocks)
 
-swaps = MC.full_step()
+r = MC.order_parameter()
 
-print(MC.clocks)
+print(r)
 
-print(swaps)
+# swaps = MC.full_step()
+
+# print(MC.clocks)
+
+# print(swaps)
 
 
-#COmments
 
 #State visualization
 
