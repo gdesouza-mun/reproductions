@@ -1,0 +1,133 @@
+import numpy as np
+import random
+
+
+class Molecular_Clocks:
+    def __init__(self, number_of_clocks,  number_of_states, k, gamma=1,
+                 omega=1, ex_energy=1, random_start=True):
+        self.number_of_clocks=number_of_clocks
+
+        self.clocks =  np.zeros(number_of_clocks)
+
+        self.number_of_states = number_of_states
+
+        self.k = k
+
+        self.gamma = gamma
+
+        self.prob_forward = self.gamma/(self.gamma+1)
+
+        self.omega=omega
+
+        self.omegaps = omega/self.number_of_states
+
+        self.wavelength = 2*np.pi/(self.number_of_states-1)
+
+        self.ex_energy=1
+
+        if random_start:
+            self.randomize_clocks()
+
+    def randomize_clocks(self):
+        for i in range(self.number_of_clocks):
+            self.clocks[i] = random.randint(0, self.number_of_states-1)
+
+    def forward_a_clock(self, index, steps=1):
+        assert index<self.number_of_clocks, "Index outside of range"
+
+        self.clocks[index] = (self.clocks[index]+steps)%self.number_of_states
+
+    def forward_all(self, steps):
+        for i in range(self.number_of_clocks):
+            self.forward_a_clock(i, steps)
+
+    def backward_a_clock(self, index, steps=1):
+        assert index<self.number_of_clocks, "Index outside of range"
+
+        self.clocks[index] = (self.clocks[index]-steps)%self.number_of_states
+
+    def backward_all(self, steps):
+        for i in range(self.number_of_clocks):
+            self.backward_a_clock(i, steps)
+
+
+    def transition_a_clock(self, index):
+        num = random.random()
+
+        if num < self.prob_forward:
+            self.forward_a_clock(index)
+
+        else:
+            self.backward_a_clock(index)
+
+    def transition_step(self):
+        for index in range(self.number_of_clocks):
+            self.transition_a_clock(index)
+
+    def energy_diff(self, index1, index2):
+
+        dstate = self.clocks[index1]-self.clocks[index2]
+        exchange_factor = 2
+
+        total_diff = self.ex_energy*np.cos(self.wavelength*dstate)
+
+        total_diff -= self.ex_energy*np.cos(self.wavelength*(dstate+2))
+
+        return total_diff
+
+    def build_exchange_rates(self):
+
+        K_matrix= np.zeros((self.number_of_clocks, self.number_of_clocks))
+
+        for i in range(self.number_of_clocks):
+            K_matrix[i][i] = self.k*(self.gamma+1)
+            for j in range(i+1, self.number_of_clocks):
+                k_forward = np.exp(-0.5*self.energy_diff(i,j))
+                k_backward = 1/k_forward
+
+                k_forward*=self.omegaps
+                k_backward*=self.omegaps
+
+                K_matrix[i][j] = k_forward
+                K_matrix[j][i] = k_backward
+
+        return K_matrix
+
+    def exchange_ij(self, index1, index2):
+        self.forward_a_clock(index1)
+        self.backward_a_clock(index2)
+
+    # def exchange_with_larger_index(self, index, K=False, used=[]):
+
+    #     if not K.any():
+    #         K = self.build_exchange_rates
+
+    #     Z = 0
+    #     range_list = []
+
+    #     for jdex in range(index, self.number_of_clocks):
+    #         if jdex in
+
+
+
+
+#Implement exchange
+
+#implement visualizer
+
+
+
+
+
+
+MC = Molecular_Clocks(4, 20, 0.5, gamma=2, omega=2, ex_energy=3)
+
+print(MC.clocks)
+
+K = MC.build_exchange_rates()
+
+print(K)
+
+# for N in range(10):
+#     MC.transition_step()
+#     print(MC.clocks)
