@@ -12,18 +12,21 @@ def critical_omega(ex_energy, k):
     return omega
 
 
-number_of_clocks=8
+random.seed(42)
+number_of_clocks=16
 number_of_states=300
-k= 0.5
-gamma=5
-ex_energy=3
-omega = critical_omega(ex_energy,k)*1.3
+k=0.5
+gamma=2
+ex_energy=10
+omega = critical_omega(ex_energy,k)*4
 
 MC = Molecular_Clocks(number_of_clocks, number_of_states, k, gamma=gamma, omega=omega, ex_energy=ex_energy)
 
+MC.async_mix()
+
 angles_init = MC.clock_angles()
 
-N_steps=10000
+N_steps=15000
 t_arr=[]
 r_arr = []
 
@@ -43,16 +46,11 @@ for idx in range(N_steps):
     step_idx=idx/N_steps
     t_arr.append(step_idx)
 
+fig, ax = plot_series(t_arr, r_arr, "Time (a.u.)", "Order Parameter (r)", "Order parameter evolution", show=False)
 
-print(len(angles_arr))
-print(len(swaps_arr))
+ax.set_ylim(0,1)
+plt.show()
 
-animate_clocks(8, (2,4), angles_arr, swaps_arr, filename="8clock_130omegac.mp4", fps=30, frame_stride=5)
 
-# np.save("angles_arr", angles_arr)
-# np.save("swaps_arr", swaps_arr)
 
-# fig, ax = plot_series(t_arr, r_arr, "Time (a.u.)", "Order Parameter (r)", "Order parameter evolution", show=False)
-
-# ax.set_ylim(0,1)
-# plt.show()
+animate_clocks(16, (4,4), angles_arr, swaps_arr, filename="16clock.mp4", fps=30, frame_stride=10)

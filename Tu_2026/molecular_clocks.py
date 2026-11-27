@@ -51,6 +51,10 @@ class Molecular_Clocks:
         for i in range(self.number_of_clocks):
             self.clocks[i] = random.randint(0, self.number_of_states-1)
 
+    def async_mix(self):
+        for i in range(self.number_of_clocks):
+            self.clocks[i] = i*self.number_of_states/self.number_of_clocks
+
     def forward_a_clock(self, index, steps=1):
         #Set a clock of index <index> forward a number of steps , imposing  periodic boundaries
         assert index<self.number_of_clocks, "Index outside of range"
