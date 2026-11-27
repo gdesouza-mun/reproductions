@@ -1,0 +1,6 @@
+(undo-tree-save-format-version . 1)
+"edbdb73adbe8d63a7146b79d95cd4eb8591bc7ac"
+[nil nil nil nil (27401 20682 408716 241000) 0 nil]
+([nil nil ((nil rear-nonsticky nil 8250 . 8251) (nil fontified nil 1 . 8251) (1 . 8251) (t . -1)) nil (27401 20682 408715 33000) 0 nil])
+([nil current ((8251 . 8252)) nil (27401 20682 408711 345000) 0 nil])
+nil

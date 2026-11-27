@@ -259,13 +259,12 @@ class Molecular_Clocks:
 
 
 
-MC = Molecular_Clocks(1000, 2000, 0.5, gamma=2, omega=2, ex_energy=3)
 
-#print(MC.clocks)
+# #print(MC.clocks)
 
-r = MC.order_parameter()
+# r = MC.order_parameter()
 
-print(r)
+# print(r)
 
 # swaps = MC.full_step()
 

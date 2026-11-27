@@ -1,0 +1,21 @@
+import numpy as np
+import random
+import matplotlib.pyplot as plt
+
+
+from molecular_clocks import Molecular_Clocks, get_clock_angles, get_order_param
+from plotting import plot_series, progress_bar
+
+def critical_omega(ex_energy, k):
+    omega = 2*k/(ex_energy-2)
+    return omega
+
+
+number_of_clocks=100
+number_of_states=50
+k= 0.5
+gamma= 2
+ex_energy=3
+omega = critical_omega(ex_energy,k)
+
+MC = Molecular_Clocks(number_of_clocks, number_of_states, k, gamma=gamma, omega=omega, ex_energy=ex_energy)

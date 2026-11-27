@@ -1,5 +1,5 @@
 (undo-tree-save-format-version . 1)
-"c8d141f68317088e8324096bd6df06b839e43d66"
+"77e51d3ebef2c0a39d2be06d16c30d0240099fb5"
 [nil nil nil nil (27400 24222 800099 554000) 0 nil]
 ([nil nil ((1551 . 1552) (t 27400 15223 884657 480000)) nil (27400 24222 800098 486000) 0 nil])
 ([nil nil ((#("e" 0 1 (ws-butler-chg chg fontified t)) . -1551) (undo-tree-id19 . -1) 1552) nil (27400 24222 800098 26000) 0 nil])
@@ -2179,5 +2179,8 @@ nil
 ([nil nil ((8306 . 8307)) nil (27400 37226 911929 50000) 0 nil])
 ([nil nil ((8311 . 8312) (t 27400 37226 925678 749000)) nil (27400 37228 576574 392000) 0 nil])
 ([nil nil ((#("2" 0 1 (fontified t)) . -8306) (undo-tree-id2026 . -1) 8307 (t 27400 37228 588736 997000)) nil (27400 37235 613113 983000) 0 nil])
-([nil current ((8306 . 8309)) nil (27400 37235 613095 473000) 0 nil])
+([nil nil ((8306 . 8309)) nil (27400 37235 613095 473000) 0 nil])
+([nil nil ((apply -8 8284 8417 undo--wrap-and-run-primitive-undo 8284 8417 ((8406 . 8408) (8378 . 8380) (8357 . 8359) (8284 . 8286) (t 27400 37235 626980 152000)))) nil (27401 18524 594107 987000) 0 nil])
+([nil current ((#("# MC = Molecular_Clocks(1000, 2000, 0.5, gamma=2, omega=2, ex_energy=3)
+" 0 2 (face font-lock-comment-delimiter-face fontified t) 2 4 (face font-lock-comment-face fontified t) 4 5 (face font-lock-comment-face fontified t) 5 6 (face font-lock-comment-face fontified t) 6 46 (face font-lock-comment-face fontified t) 46 47 (face font-lock-comment-face fontified t) 47 55 (face font-lock-comment-face fontified t) 55 56 (face font-lock-comment-face fontified t) 56 68 (face font-lock-comment-face fontified t) 68 69 (face font-lock-comment-face fontified t) 69 72 (face font-lock-comment-face fontified t)) . 8284) (undo-tree-id0 . -72) (t 27401 18524 647313 215000)) nil (27401 23530 951822 735000) 0 nil])
 nil

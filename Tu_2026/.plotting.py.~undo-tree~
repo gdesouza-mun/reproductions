@@ -1,0 +1,14 @@
+(undo-tree-save-format-version . 1)
+"525e6777eb06310f91f82d28f12059fd68a57412"
+[nil nil nil nil (27401 19033 307662 567000) 0 nil]
+([nil nil ((nil rear-nonsticky nil 2473 . 2474) (nil fontified nil 1 . 2474) (1 . 2474) (t . -1)) nil (27401 19033 307661 145000) 0 nil])
+([nil nil ((2474 . 2475)) nil (27401 19033 307655 57000) 0 nil])
+([nil nil ((129 . 130) (t 27401 19033 307654 242000)) nil (27401 19575 759735 164000) 0 nil])
+([nil nil ((129 . 130)) nil (27401 19575 759734 59000) 0 nil])
+([nil nil ((nil rear-nonsticky nil 145 . 146) (nil fontified nil 130 . 146) (130 . 146)) nil (27401 19575 759728 515000) 0 nil])
+([nil nil ((2242 . 2243) (t 27401 19575 760838 684000)) nil (27401 19587 276548 832000) 0 nil])
+([nil nil ((nil rear-nonsticky nil 2538 . 2539) (nil fontified nil 2243 . 2539) (2243 . 2539)) nil (27401 19587 276542 908000) 0 nil])
+([nil nil ((2255 . 2256) (t 27401 19587 284275 487000)) nil (27401 19596 331369 320000) 0 nil])
+([nil nil ((#(")" 0 1 (ws-butler-chg chg fontified t)) . -2255) (undo-tree-id0 . -1) 2256) nil (27401 19596 331367 871000) 0 nil])
+([nil current ((2255 . 2259)) nil (27401 19596 331347 495000) 0 nil])
+nil
